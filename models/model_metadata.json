@@ -1,0 +1,304 @@
+{
+  "feature_columns": [
+    "ia_mean",
+    "ia_std",
+    "ia_rms",
+    "ia_peak",
+    "ia_p2p",
+    "ia_crest_factor",
+    "ia_skew",
+    "ia_kurtosis",
+    "ib_mean",
+    "ib_std",
+    "ib_rms",
+    "ib_peak",
+    "ib_p2p",
+    "ib_crest_factor",
+    "ib_skew",
+    "ib_kurtosis",
+    "ic_mean",
+    "ic_std",
+    "ic_rms",
+    "ic_peak",
+    "ic_p2p",
+    "ic_crest_factor",
+    "ic_skew",
+    "ic_kurtosis",
+    "i_rms_avg",
+    "current_imbalance_ratio",
+    "diff_ab_rms",
+    "diff_bc_rms",
+    "diff_ca_rms",
+    "ratio_ia_avg",
+    "ratio_ib_avg",
+    "ratio_ic_avg",
+    "ia_thd_est",
+    "ib_thd_est",
+    "ic_thd_est"
+  ],
+  "class_names": [
+    "SC_A0_B0_C1",
+    "SC_A0_B0_C2",
+    "SC_A0_B0_C3",
+    "SC_A0_B0_C4",
+    "SC_A0_B1_C0",
+    "SC_A0_B2_C0",
+    "SC_A0_B3_C0",
+    "SC_A0_B4_C0",
+    "SC_A1_B0_C0",
+    "SC_A2_B0_C0",
+    "SC_A3_B0_C0",
+    "SC_A4_B0_C0",
+    "SC_HLT"
+  ],
+  "class_mapping": {
+    "SC_HLT": {
+      "condition": "HEALTHY",
+      "phase": "None",
+      "severity": 0,
+      "description": "Healthy balanced baseline (0 shorted turns)"
+    },
+    "SC_A1_B0_C0": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_A",
+      "severity": 1,
+      "description": "Phase A short circuit - Severity level 1"
+    },
+    "SC_A2_B0_C0": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_A",
+      "severity": 2,
+      "description": "Phase A short circuit - Severity level 2"
+    },
+    "SC_A3_B0_C0": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_A",
+      "severity": 3,
+      "description": "Phase A short circuit - Severity level 3"
+    },
+    "SC_A4_B0_C0": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_A",
+      "severity": 4,
+      "description": "Phase A short circuit - Severity level 4"
+    },
+    "SC_A0_B1_C0": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_B",
+      "severity": 1,
+      "description": "Phase B short circuit - Severity level 1"
+    },
+    "SC_A0_B2_C0": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_B",
+      "severity": 2,
+      "description": "Phase B short circuit - Severity level 2"
+    },
+    "SC_A0_B3_C0": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_B",
+      "severity": 3,
+      "description": "Phase B short circuit - Severity level 3"
+    },
+    "SC_A0_B4_C0": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_B",
+      "severity": 4,
+      "description": "Phase B short circuit - Severity level 4"
+    },
+    "SC_A0_B0_C1": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_C",
+      "severity": 1,
+      "description": "Phase C short circuit - Severity level 1"
+    },
+    "SC_A0_B0_C2": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_C",
+      "severity": 2,
+      "description": "Phase C short circuit - Severity level 2"
+    },
+    "SC_A0_B0_C3": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_C",
+      "severity": 3,
+      "description": "Phase C short circuit - Severity level 3"
+    },
+    "SC_A0_B0_C4": {
+      "condition": "ITSC_FAULT",
+      "phase": "Phase_C",
+      "severity": 4,
+      "description": "Phase C short circuit - Severity level 4"
+    }
+  },
+  "results": {
+    "evaluation_strategy": "Leave-One-Repetition-Out (5-Fold GroupKFold)",
+    "num_samples": 65,
+    "num_classes": 13,
+    "dummy_baseline": {
+      "mean_accuracy": 0.07692307692307693,
+      "std_accuracy": 0.0
+    },
+    "logistic_regression": {
+      "mean_accuracy": 0.6307692307692307,
+      "std_accuracy": 0.2029370147426603,
+      "mean_macro_f1": 0.5615384615384615,
+      "std_macro_f1": 0.23603674816133452
+    },
+    "random_forest": {
+      "fold_accuracies": [
+        0.9230769230769231,
+        0.8461538461538461,
+        1.0,
+        0.9230769230769231,
+        0.7692307692307693
+      ],
+      "mean_accuracy": 0.8923076923076924,
+      "std_accuracy": 0.07844645405527362,
+      "fold_macro_f1": [
+        0.8974358974358974,
+        0.8076923076923077,
+        1.0,
+        0.8974358974358974,
+        0.7051282051282051
+      ],
+      "mean_macro_f1": 0.8615384615384615,
+      "std_macro_f1": 0.09910845174403943
+    },
+    "classification_report": {
+      "SC_A0_B0_C1": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9090909090909091,
+        "support": 5.0
+      },
+      "SC_A0_B0_C2": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "SC_A0_B0_C3": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9090909090909091,
+        "support": 5.0
+      },
+      "SC_A0_B0_C4": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "SC_A0_B1_C0": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 5.0
+      },
+      "SC_A0_B2_C0": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1-score": 0.75,
+        "support": 5.0
+      },
+      "SC_A0_B3_C0": {
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1-score": 0.8333333333333334,
+        "support": 5.0
+      },
+      "SC_A0_B4_C0": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "SC_A1_B0_C0": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1-score": 0.75,
+        "support": 5.0
+      },
+      "SC_A2_B0_C0": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "SC_A3_B0_C0": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9090909090909091,
+        "support": 5.0
+      },
+      "SC_A4_B0_C0": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 5.0
+      },
+      "SC_HLT": {
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1-score": 0.7272727272727273,
+        "support": 5.0
+      },
+      "accuracy": 0.8923076923076924,
+      "macro avg": {
+        "precision": 0.913919413919414,
+        "recall": 0.8923076923076925,
+        "f1-score": 0.8896658896658897,
+        "support": 65.0
+      },
+      "weighted avg": {
+        "precision": 0.9139194139194139,
+        "recall": 0.8923076923076924,
+        "f1-score": 0.8896658896658898,
+        "support": 65.0
+      }
+    },
+    "top_features": [
+      {
+        "feature": "diff_ca_rms",
+        "importance": 0.06296153822433599
+      },
+      {
+        "feature": "ratio_ia_avg",
+        "importance": 0.058003430419646416
+      },
+      {
+        "feature": "ib_rms",
+        "importance": 0.05321735114102752
+      },
+      {
+        "feature": "ratio_ic_avg",
+        "importance": 0.052671226724244645
+      },
+      {
+        "feature": "ib_p2p",
+        "importance": 0.04972736373396955
+      },
+      {
+        "feature": "ratio_ib_avg",
+        "importance": 0.04914224551228557
+      },
+      {
+        "feature": "ia_peak",
+        "importance": 0.0470819575280292
+      },
+      {
+        "feature": "ib_std",
+        "importance": 0.04638837948651777
+      },
+      {
+        "feature": "ic_rms",
+        "importance": 0.04421196854979107
+      },
+      {
+        "feature": "i_rms_avg",
+        "importance": 0.043692385885350446
+      }
+    ]
+  }
+}
